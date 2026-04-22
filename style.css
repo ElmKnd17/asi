@@ -1,0 +1,137 @@
+:root {
+    --bg-color: #F8F9FA; 
+    --text-main: #2D2D2D; 
+    --text-muted: #828282; 
+    --accent-color: #E23D5F; 
+    --card-bg: rgba(255, 255, 255, 0.65); 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100dvh; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+    position: relative;
+    padding: 20px;
+}
+
+.background-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('assets/bg-strawberry.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px) opacity(0.3);
+    transform: scale(1.2); 
+    z-index: -1;
+    pointer-events: none;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px; 
+    background: var(--card-bg);
+    backdrop-filter: blur(20px); 
+    -webkit-backdrop-filter: blur(20px); 
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 32px;
+    padding: 40px 24px 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,255,0.8);
+    text-align: center;
+    animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 16px;
+    border-radius: 50%; 
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    user-select: none;
+}
+
+.brand-name {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+    user-select: none;
+}
+
+.brand-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    user-select: none;
+}
+
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.link-btn {
+    display: block;
+    width: 100%;
+    padding: 16px 24px;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.link-btn:hover, .link-btn:active {
+    background: #ffffff;
+    color: var(--accent-color); 
+    transform: translateY(-4px); 
+    box-shadow: 0 12px 24px rgba(226, 61, 95, 0.15); 
+    border-color: rgba(226, 61, 95, 0.1);
+}
+
+.legal-disclaimer {
+    font-size: 10px;
+    color: var(--text-muted);
+    opacity: 0.5;
+    line-height: 1.4;
+    text-align: center;
+    max-width: 90%;
+    margin: 0 auto;
+    user-select: none;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
